@@ -1,13 +1,13 @@
-FROM php:8.4-apache
+FROM php:8.6.0-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip zlib1g-dev libzip-dev libpng-dev libjpeg62-turbo-dev \
-        libfreetype6-dev libicu-dev libwebp-dev \
+        libfreetype6-dev libicu-dev libwebp-dev libonig-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" gd intl pdo_mysql zip opcache \
+    && docker-php-ext-install -j"$(nproc)" gd intl mbstring pdo_mysql zip \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/bin/composer
 
 # Neos serves from Web/ and needs mod_rewrite
 RUN a2enmod rewrite headers expires \
