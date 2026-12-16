@@ -1,6 +1,8 @@
 # Neos 9
 
-Neos publishes no general-purpose image, so this builds `php:8.4-apache` (Neos 9.2 requires PHP 8.4) with the
+Versions: Neos 9.2.2, PHP 8.6.0, MariaDB 12.3.4 LTS, Adminer 6.3.2, Composer 2.11.3
+
+Neos publishes no general-purpose image, so this builds `php:8.6.0-apache` (Neos 9.2 requires PHP 8.4+) with the
 required extensions and creates a Composer-based Neos project into `./app`.
 
     docker compose up -d --build
